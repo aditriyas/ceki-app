@@ -351,7 +351,7 @@
 
 <!-- App Top Navbar -->
 <nav id="app-navbar" class="sticky top-0 z-40 w-full bg-[var(--card)]/90 backdrop-blur-md border-b border-[var(--border)] transition-colors shadow-sm">
-  <div class="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
+  <div class="w-full max-w-lg md:max-w-full landscape:max-w-full mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
     <!-- Brand / Home link -->
     <button onclick="showSessionsScreen()" class="flex items-center gap-2 hover:opacity-85 transition-opacity text-left cursor-pointer group">
       <!-- Classic Brand (shown in Light / Dark mode, exactly as in main) -->
@@ -611,7 +611,7 @@
 </div>
 
 <!-- Sessions List Screen -->
-<div id="screen-sessions" class="hidden min-h-[calc(100vh-3.5rem)] p-4 max-w-lg mx-auto">
+<div id="screen-sessions" class="hidden min-h-[calc(100vh-3.5rem)] p-4 md:px-6 w-full max-w-lg md:max-w-full landscape:max-w-full mx-auto">
   <div class="flex items-center justify-between mb-5 pt-1">
     <div>
       <h2 class="text-lg font-black font-casino gold-text tracking-wide flex items-center gap-2">
@@ -685,7 +685,7 @@
 </div>
 
 <!-- Game Screen -->
-<div id="screen-game" class="hidden min-h-[calc(100vh-3.5rem)] p-4 max-w-lg mx-auto">
+<div id="screen-game" class="hidden min-h-[calc(100vh-3.5rem)] p-4 md:px-6 w-full max-w-lg md:max-w-full landscape:max-w-full mx-auto">
   <div class="flex items-center gap-3 mb-5 pt-1">
     <button onclick="goBack()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors text-xl p-1 -ml-1" title="Back">←</button>
     <div class="flex-1 min-w-0">
@@ -710,36 +710,39 @@
     </div>
   </div>
 
-  <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 mb-4 shadow-sm">
-    <div class="flex items-center justify-between mb-3">
-      <p data-i18n="game_scoreboard_title" class="text-xs font-bold text-amber-400 uppercase tracking-wider font-casino">📊 LIVE SCOREBOARD VIP</p>
-      <div class="flex gap-2" id="phase-badges"></div>
+  <div class="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 mb-4 lg:mb-0 shadow-sm lg:col-span-5 lg:col-start-1 lg:row-start-1">
+      <div class="flex items-center justify-between mb-3">
+        <p data-i18n="game_scoreboard_title" class="text-xs font-bold text-amber-400 uppercase tracking-wider font-casino">📊 LIVE SCOREBOARD VIP</p>
+        <div class="flex gap-2" id="phase-badges"></div>
+      </div>
+      <div id="leaderboard" class="space-y-2"></div>
     </div>
-    <div id="leaderboard" class="space-y-2"></div>
-  </div>
 
-  <!-- Closed Session Banner -->
-  <div id="game-closed-banner" class="hidden mb-4 bg-slate-800/60 border border-slate-600/40 rounded-2xl p-4 text-center">
-    <div class="text-2xl mb-1">🏁</div>
-    <h3 data-i18n="game_closed_banner_title" class="font-bold text-sm text-slate-200">Table Closed (Read Only)</h3>
-    <p data-i18n="game_closed_banner_sub" class="text-xs text-slate-400 mt-1">This table is closed. All scores and rounds are read-only.</p>
-    <button onclick="toggleCloseSession(activeSessionId)" data-i18n="session_btn_reopen" class="mt-3 text-xs bg-slate-700 hover:bg-slate-600 text-white font-semibold px-3.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-sm">
-      <span>🔄</span> <span>Reopen Table</span>
-    </button>
-  </div>
+    <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+      <!-- Closed Session Banner -->
+      <div id="game-closed-banner" class="hidden mb-4 bg-slate-800/60 border border-slate-600/40 rounded-2xl p-4 text-center">
+        <div class="text-2xl mb-1">🏁</div>
+        <h3 data-i18n="game_closed_banner_title" class="font-bold text-sm text-slate-200">Table Closed (Read Only)</h3>
+        <p data-i18n="game_closed_banner_sub" class="text-xs text-slate-400 mt-1">This table is closed. All scores and rounds are read-only.</p>
+        <button onclick="toggleCloseSession(activeSessionId)" data-i18n="session_btn_reopen" class="mt-3 text-xs bg-slate-700 hover:bg-slate-600 text-white font-semibold px-3.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-sm">
+          <span>🔄</span> <span>Reopen Table</span>
+        </button>
+      </div>
 
-  <div id="pending-banner" class="hidden mb-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl px-4 py-3">
-    <p data-i18n="game_pending_title" class="text-xs font-semibold text-yellow-400 mb-1">⏳ Round in progress</p>
-    <p id="pending-status" class="text-xs text-[var(--muted-foreground)]"></p>
-  </div>
+      <div id="pending-banner" class="hidden mb-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl px-4 py-3">
+        <p data-i18n="game_pending_title" class="text-xs font-semibold text-yellow-400 mb-1">⏳ Round in progress</p>
+        <p id="pending-status" class="text-xs text-[var(--muted-foreground)]"></p>
+      </div>
 
-  <div id="score-input-section" class="mb-4">
-    <p id="game-enter-score-title" data-i18n="game_enter_score_title" class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1 font-casino">🎴 ENTER ROUND SCORE</p>
-    <p id="game-enter-score-sub" data-i18n="game_enter_score_sub" class="text-xs text-[var(--muted-foreground)] mb-3">Tap a player's card to enter score chips:</p>
-    <div id="player-cards" class="grid grid-cols-2 gap-3"></div>
-  </div>
+      <div id="score-input-section" class="mb-4 lg:mb-0">
+        <p id="game-enter-score-title" data-i18n="game_enter_score_title" class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1 font-casino">🎴 ENTER ROUND SCORE</p>
+        <p id="game-enter-score-sub" data-i18n="game_enter_score_sub" class="text-xs text-[var(--muted-foreground)] mb-3">Tap a player's card to enter score chips:</p>
+        <div id="player-cards" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
 
-  <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm mb-6">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm mb-6 lg:mb-0 lg:col-span-5 lg:col-start-1 lg:row-start-2">
     <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-[var(--border)]">
       <p data-i18n="game_history_title" class="text-xs font-bold text-amber-400 uppercase tracking-wider font-casino truncate">📋 ROUND HISTORY</p>
       <div class="flex items-center gap-2 shrink-0">
@@ -767,10 +770,11 @@
       <div id="history-empty" class="hidden text-center text-[var(--muted-foreground)] py-6 text-sm">No rounds yet</div>
     </div>
   </div>
+  </div>
 </div>
 
 <!-- Audit & Activity History Screen -->
-<div id="screen-audit" class="hidden min-h-[calc(100vh-3.5rem)] p-4 max-w-lg mx-auto anim-in">
+<div id="screen-audit" class="hidden min-h-[calc(100vh-3.5rem)] p-4 md:px-6 w-full max-w-lg md:max-w-full landscape:max-w-full mx-auto anim-in">
   <div class="flex items-center gap-3 mb-4 pt-1">
     <button onclick="closeAuditScreen()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors text-xl p-1 -ml-1" title="Back">←</button>
     <div class="flex-1 min-w-0">
@@ -1009,7 +1013,7 @@
 
 <!-- Score Progression Trend Chart Modal (Option 4) -->
 <div id="modal-score-chart" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 modal-overlay bg-black/80 backdrop-blur-md">
-  <div class="bg-[var(--card)] border border-amber-500/40 rounded-3xl p-4 sm:p-5 w-full max-w-md shadow-2xl anim-in text-center relative overflow-hidden flex flex-col max-h-[92vh]">
+  <div class="bg-[var(--card)] border border-amber-500/40 rounded-3xl p-4 sm:p-5 w-full max-w-md md:max-w-3xl lg:max-w-5xl landscape:max-w-4xl shadow-2xl anim-in text-center relative overflow-hidden flex flex-col max-h-[92vh]">
     
     <!-- Modal Header -->
     <div class="flex items-center justify-between mb-2.5 border-b border-[var(--border)] pb-2.5 shrink-0">
