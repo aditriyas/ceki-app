@@ -740,15 +740,16 @@
   </div>
 
   <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm mb-6">
-    <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
-      <div class="flex items-center gap-2">
-        <p data-i18n="game_history_title" class="text-xs font-bold text-amber-400 uppercase tracking-wider font-casino">📋 ROUND HISTORY</p>
-        <button onclick="openScoreChartModal()" class="inline-flex items-center gap-1 text-[10.5px] font-bold text-amber-400 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 rounded-lg px-2 py-0.5 transition-all shadow-sm active:scale-95">
+    <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-[var(--border)]">
+      <p data-i18n="game_history_title" class="text-xs font-bold text-amber-400 uppercase tracking-wider font-casino truncate">📋 ROUND HISTORY</p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openScoreChartModal()" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 rounded-xl px-3 py-1.5 transition-all shadow-md shadow-amber-500/20 active:scale-95">
           <span>📈</span>
           <span data-i18n="game_btn_chart">Trend</span>
+          <span class="text-[11px] leading-none opacity-80">›</span>
         </button>
+        <button onclick="toggleHistory()" id="btn-toggle-history" class="text-xs text-[var(--primary)] hover:opacity-80 font-bold px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 transition-all active:scale-95">Show</button>
       </div>
-      <button onclick="toggleHistory()" id="btn-toggle-history" class="text-xs text-[var(--primary)] hover:opacity-80 font-bold">Show</button>
     </div>
     <div id="history-section" class="hidden">
       <!-- Phase Tabs Container -->
