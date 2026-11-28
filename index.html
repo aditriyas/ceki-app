@@ -4134,10 +4134,11 @@ function openModal(playerIdx) {
   modalPlayerIdx = playerIdx;
   isTutupTanganSelected = false;
   document.getElementById('modal-player-name').textContent = activeSession.players[playerIdx];
-  document.getElementById('modal-score-input').value = '';
+  const scoreInput = document.getElementById('modal-score-input');
+  scoreInput.value = '';
   document.getElementById('modal-error').classList.add('hidden');
   show('modal-score');
-  setTimeout(() => document.getElementById('modal-score-input').focus(), 100);
+  try { scoreInput.focus({ preventScroll: true }); } catch (e) { scoreInput.focus(); }
 }
 function closeModal() {
   hide('modal-score');
