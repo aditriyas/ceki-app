@@ -887,12 +887,12 @@
       </div>
       <button onclick="closeModal()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-2xl leading-none">×</button>
     </div>
-    <div class="mb-2">
+    <form onsubmit="event.preventDefault(); submitScore(); return false;" class="mb-2">
       <label data-i18n="modal_score_points" class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)] uppercase tracking-wider">Points This Round</label>
-      <input id="modal-score-input" type="number" placeholder="0"
+      <input id="modal-score-input" type="number" enterkeyhint="done" placeholder="0"
         class="w-full bg-[var(--background)] border border-[var(--border)] rounded-2xl px-4 py-3 text-2xl font-black font-digital text-center text-amber-300 outline-none focus:border-amber-400 transition-colors shadow-inner"
-        onkeydown="if(event.key==='Enter') submitScore()" />
-    </div>
+        onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();this.blur();submitScore();}" />
+    </form>
     <p data-i18n="modal_score_chips_hint" class="text-[11px] text-[var(--muted-foreground)] mb-3 text-center">Tap chips below for quick score:</p>
     
     <!-- 3D Casino Chips -->
@@ -928,12 +928,12 @@
       </div>
       <button onclick="closeEditScoreModal()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-2xl leading-none">×</button>
     </div>
-    <div class="mb-2">
+    <form onsubmit="event.preventDefault(); saveEditedScore(); return false;" class="mb-2">
       <label data-i18n="modal_edit_points" class="block text-xs font-bold mb-1.5 text-[var(--muted-foreground)] uppercase tracking-wider">Revised Points</label>
-      <input id="modal-edit-score-input" type="number" placeholder="0"
+      <input id="modal-edit-score-input" type="number" enterkeyhint="done" placeholder="0"
         class="w-full bg-[var(--background)] border border-[var(--border)] rounded-2xl px-4 py-3 text-2xl font-black font-digital text-center text-amber-300 outline-none focus:border-amber-400 transition-colors shadow-inner"
-        onkeydown="if(event.key==='Enter') saveEditedScore()" />
-    </div>
+        onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();this.blur();saveEditedScore();}" />
+    </form>
     <p data-i18n="modal_edit_chips_hint" class="text-[11px] text-[var(--muted-foreground)] mb-3 text-center">Tap chips below to adjust points:</p>
     
     <div class="grid grid-cols-4 gap-2 mb-2">
